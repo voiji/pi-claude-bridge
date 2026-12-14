@@ -3,6 +3,7 @@
 ## UNRELEASED
 
 - **Add: pick the Claude Code account per request (#57)** — A `CLAUDE_CONFIG_DIR` in a credential or per-request `env` now works; the bridge keeps that request's sessions under it.
+- **Add: `provider.disableAllHooks`** — Stops Claude Code from running your `~/.claude/settings.json` and plugin hooks inside bridge turns, for setups where a pi extension runs them instead.
 
 ## 0.13.3 — 2026-12-09
 
