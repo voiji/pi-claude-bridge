@@ -2,6 +2,7 @@
 
 ## UNRELEASED
 
+- **Fix: keep Claude Code's thinking under a provider that wraps the bridge** — A message whose `api` is `claude-bridge` counts as the bridge's own, so a provider that routes to the bridge (for example to pick the account per request) keeps its signed thinking on replay and in history digests.
 - **Add: pick the Claude Code account per request (#57)** — A `CLAUDE_CONFIG_DIR` in a credential or per-request `env` now works; the bridge keeps that request's sessions under it.
 - **Add: `provider.disableAllHooks`** — Stops Claude Code from running your `~/.claude/settings.json` and plugin hooks inside bridge turns, for setups where a pi extension runs them instead.
 

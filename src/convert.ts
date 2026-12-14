@@ -7,6 +7,13 @@ import { MCP_TOOL_PREFIX } from "./skills.js";
 
 export const PROVIDER_ID = "claude-bridge";
 
+/** True for an assistant message Claude Code produced through this bridge: under the
+ *  bridge's own provider, or under a provider that wraps it and keeps its api id (for
+ *  example one that picks the Claude account per request). */
+export function isBridgeOutput(msg: { provider?: string; api?: string }): boolean {
+	return msg.provider === PROVIDER_ID || msg.api === PROVIDER_ID;
+}
+
 export function sanitizeToolId(id: string, cache: Map<string, string>): string {
 	const existing = cache.get(id);
 	if (existing) return existing;
@@ -137,7 +144,7 @@ export function convertPiMessages(
 					// by any other provider — including pi's own Anthropic provider — is
 					// not ours to hand back, and Anthropic rejects ones it can't verify.
 					const sig = block.thinkingSignature;
-					if (msg.provider === PROVIDER_ID && sig) {
+					if (isBridgeOutput(msg) && sig) {
 						blocks.push({ type: "thinking", thinking: block.thinking ?? "", signature: sig });
 					}
 				} else if (block.type === "toolCall") {

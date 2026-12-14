@@ -71,6 +71,13 @@ describe("pi message digests", () => {
 		assert.equal(digestMessage(foreign), digestMessage(assistant([{ type: "text", text: "" }])));
 	});
 
+	it("replays signed thinking from a provider that wraps the bridge's api", () => {
+		const content = [{ type: "thinking", thinking: "plan", thinkingSignature: "sig" }];
+		const own = assistant(content, { provider: "claude-bridge", api: "claude-bridge" });
+		const wrapped = assistant(content, { provider: "claude-acct", api: "claude-bridge" });
+		assert.equal(digestMessage(wrapped), digestMessage(own));
+	});
+
 	it("distinguishes omitted assistants from conversion placeholders", () => {
 		assert.notEqual(digestMessage(assistant([])), digestMessage(assistant([{ type: "text", text: "" }])));
 		assert.notEqual(digestMessage(assistant([])), digestMessage(assistant([{ type: "thinking", thinking: "foreign" }])));
